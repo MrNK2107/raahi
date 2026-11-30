@@ -4,7 +4,7 @@
 
 Built for **Build for Bharat** (Scaler x Wispr Flow), Round 2.
 
-**Live app:** https://mrnk2107.github.io/raahi/ (open it on a phone) · **Pitch deck:** [docs/Raahi_Pitch_Deck.pdf](docs/Raahi_Pitch_Deck.pdf)
+**Live app:** https://mrnk2107.github.io/raahi/ (open it on a phone) · **Demo video:** https://youtu.be/9Z4795EDN5U · **Pitch deck:** [docs/Raahi_Pitch_Deck.pdf](docs/Raahi_Pitch_Deck.pdf)
 
 ![Raahi on a phone: take it, skip it, sealed accident record, payout short](docs/screens.jpg)
 
