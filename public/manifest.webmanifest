@@ -1,0 +1,11 @@
+{
+  "name": "Raahi",
+  "short_name": "Raahi",
+  "description": "Voice co-pilot for delivery riders",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e0f11",
+  "theme_color": "#0e0f11",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

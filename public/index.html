@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e0f11">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Raahi · voice co-pilot for delivery riders</title>
+  <meta name="description" content="Raahi reads every delivery app for the rider and talks through the earphone: take or skip, earnings, bonuses, accident record, payout disputes.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f5b301'/%3E%3Cpath d='M9 23V9h7.5a4.5 4.5 0 0 1 0 9H13l6 5' stroke='%23141414' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body data-view="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">R</span>
+      <div>
+        <strong>Raahi</strong>
+        <span class="tag">reads every delivery app for the rider, and talks</span>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="clock" title="Shift clock"><span id="clock">12:40 PM</span><small id="where">Guindy</small></div>
+      <div class="seg" role="group" aria-label="Language">
+        <button data-lang="en" class="on">English</button>
+        <button data-lang="hi">हिंदी</button>
+      </div>
+      <button id="next" class="primary"><span class="long">Next event </span>▸</button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- Column 1: the platform apps (fictional, simulated) -->
+    <section class="col sim" aria-label="Platform apps on the rider's phone">
+      <h2 class="colhead"><span>Platform apps</span><em>simulated · FeastGo, SwiftCart</em></h2>
+      <div class="phone simphone">
+        <div class="statusbar"><span id="simclock">12:40</span><span>●●● 4G ▮▮▮</span></div>
+        <div id="offer" class="offer hidden" aria-live="polite"></div>
+        <div class="shade">
+          <div class="shadehead">Notifications</div>
+          <ul id="notifs"></ul>
+        </div>
+        <div class="simnext"><span id="nextlabel">Next: SwiftCart bonus</span></div>
+      </div>
+    </section>
+
+    <!-- Column 2: Raahi -->
+    <section class="col app" aria-label="Raahi">
+      <h2 class="colhead"><span>Raahi</span><em>on the same phone · talks in the earphone</em></h2>
+      <div class="phone raahi">
+        <div class="statusbar"><span id="raahiclock">12:40</span><span class="reading"><i class="dot fg"></i>FeastGo <i class="dot sc"></i>SwiftCart</span></div>
+        <nav class="tabs" role="tablist">
+          <button role="tab" data-tab="ride" class="on">Ride</button>
+          <button role="tab" data-tab="earn">Earnings</button>
+          <button role="tab" data-tab="record">Record</button>
+          <button role="tab" data-tab="settings">Settings</button>
+        </nav>
+
+        <div class="pane on" data-pane="ride">
+          <div id="verdict" class="verdict idle">
+            <div class="vword">Waiting for orders</div>
+            <div class="vsub">Raahi announces every offer with take or skip.</div>
+          </div>
+          <div class="today">
+            <div><b id="tNet">₹0</b><small>in hand today</small></div>
+            <div><b id="tOrders">0</b><small>orders</small></div>
+            <div><b id="tRate">₹0</b><small>per hour</small></div>
+          </div>
+          <div id="bonuses" class="bonuses"></div>
+          <ol id="talk" class="talk" aria-live="polite"></ol>
+        </div>
+
+        <div class="pane" data-pane="earn">
+          <div id="earn"></div>
+        </div>
+
+        <div class="pane" data-pane="record">
+          <div id="records"></div>
+        </div>
+
+        <div class="pane" data-pane="settings">
+          <form id="settings" class="settings" onsubmit="return false">
+            <label class="switch"><input type="checkbox" id="voiceAccept"><span>Voice accept<small>Say "le lo" and Raahi taps Accept in the platform app. Off by default.</small></span></label>
+            <label>Fuel cost per km <input id="fuelPerKm" type="number" step="0.1" min="0" value="2.4"> ₹</label>
+            <label>My target per hour <input id="targetPerHour" type="number" step="5" min="0" value="160"> ₹</label>
+            <label>Emergency contact <input id="emergency" type="text" value="Selvi (wife) · +91 94xxx 10388"></label>
+            <p class="fine">Raahi needs two Android permissions: notification access and an accessibility service, both to read platform apps. It never sends your data anywhere you did not choose.</p>
+          </form>
+        </div>
+
+        <div class="mic">
+          <div class="chips" id="chips"></div>
+          <div class="microw">
+            <button id="micbtn" class="micbtn" aria-label="Hold to talk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12Z"/></svg></button>
+            <form id="sayform" class="sayform"><input id="say" type="text" placeholder="Or type what the rider says" autocomplete="off"><button type="submit">Say</button></form>
+          </div>
+          <div id="heard" class="heard"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Column 3: under the hood -->
+    <section class="col hood" aria-label="What Raahi read and how it decided">
+      <h2 class="colhead"><span>Under the hood</span><em>what Raahi read, and the math behind each verdict</em></h2>
+      <div class="hoodcard">
+        <h3>Decision</h3>
+        <div id="math" class="math"><p class="muted">The next order offer is broken down here: trip, empty ride back, fuel, bonus share, rupees per hour.</p></div>
+      </div>
+      <div class="hoodcard grow">
+        <h3>Read from platform apps</h3>
+        <ol id="feed" class="feed"></ol>
+      </div>
+    </section>
+  </main>
+
+  <nav class="views" aria-label="Views">
+    <button data-view="sim">Platform apps<small>FeastGo · SwiftCart</small></button>
+    <button data-view="app" class="on">Raahi<small>the rider's co-pilot</small></button>
+    <button data-view="hood">Under the hood<small>read + math</small></button>
+  </nav>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

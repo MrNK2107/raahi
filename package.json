@@ -1,0 +1,12 @@
+{
+  "name": "raahi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Voice co-pilot for gig delivery riders: reads every platform app, says take or skip, tracks earnings and bonuses, seals accident records, catches short payouts",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "docker compose up --build"
+  },
+  "license": "MIT"
+}

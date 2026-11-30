@@ -1,0 +1,7 @@
+.env
+.notes/
+node_modules/
+media/
+*.log
+.DS_Store
+.playwright-mcp/

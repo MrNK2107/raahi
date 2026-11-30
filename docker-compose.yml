@@ -1,0 +1,7 @@
+services:
+  raahi:
+    build: .
+    image: raahi:latest
+    ports:
+      - "${RAAHI_PORT:-3000}:80"
+    restart: unless-stopped
