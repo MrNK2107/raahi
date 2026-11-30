@@ -77,7 +77,7 @@ button { cursor: pointer; }
 }
 .notif .app { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
 .notif .app b { color: var(--ink); font-weight: 600; }
-.notif .badge { width: 18px; height: 18px; border-radius: 5px; display: grid; place-items: center; font-size: 9px; font-weight: 800; color: #111; }
+.notif .badge { width: 20px; height: 20px; border-radius: 5px; display: grid; place-items: center; font-size: 11px; font-weight: 800; color: #111; }
 .notif p { margin: 0; font-size: 13.5px; line-height: 1.35; }
 .notif.read { outline: 1px solid rgba(245,179,1,.0); }
 .notif .readby { color: var(--amber); font-size: 11px; margin-top: 4px; }
@@ -196,7 +196,7 @@ pre.draft { white-space: pre-wrap; font-family: inherit; font-size: 12.5px; line
 .ok { color: var(--take); } .bad { color: var(--skip); }
 .chain { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .chain li { border-left: 2px solid var(--amber); padding: 2px 0 2px 10px; font-size: 12.5px; line-height: 1.35; }
-.chain li small { display: block; color: var(--dim); font-family: ui-monospace, Consolas, monospace; font-size: 10.5px; }
+.chain li small { display: block; color: var(--dim); font-family: ui-monospace, Consolas, monospace; font-size: 11px; }
 .empty { color: var(--muted); font-size: 13px; padding: 10px 2px; }
 
 .settings { display: flex; flex-direction: column; gap: 12px; font-size: 13.5px; padding-top: 4px; }
@@ -282,7 +282,7 @@ pre.draft { white-space: pre-wrap; font-family: inherit; font-size: 12.5px; line
     background: #111316; border-top: 1px solid var(--line); padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
   }
   .views button { background: transparent; border: 0; color: var(--muted); padding: 6px 4px; border-radius: 10px; font-size: 13px; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
-  .views button small { font-weight: 400; font-size: 10.5px; color: var(--dim); }
+  .views button small { font-weight: 400; font-size: 11px; color: var(--dim); }
   .views button.on { background: var(--panel2); color: var(--amber); }
 }
 @media (max-width: 400px) {
