@@ -19,6 +19,7 @@ const state = initialState();
 const ui = {
   lang: params.get('lang') === 'hi' ? 'hi' : 'en',
   voiceAccept: params.get('voiceAccept') === '1',
+  autoListen: params.get('autoListen') !== '0', // mic opens by itself after Raahi speaks
   step: 0,
   offer: null,       // { ev (evaluation), parsed, timer, left, status }
   lastSaid: '',
@@ -32,11 +33,21 @@ const speaker = new Speaker({});
 speaker.muted = params.get('mute') === '1';
 const spoken = [];
 let speakQueue = Promise.resolve();
+let pendingLines = 0;
 function say(text) {
   ui.lastSaid = text;
   spoken.push({ t: Date.now(), text, lang: ui.lang });
   addTalk('raahi', text);
-  speakQueue = speakQueue.then(() => speaker.say(text, ui.lang === 'hi' ? 'hi-IN' : 'en-IN')).catch(() => {});
+  pendingLines += 1;
+  stopAutoListen();
+  speakQueue = speakQueue
+    .then(() => speaker.say(text, ui.lang === 'hi' ? 'hi-IN' : 'en-IN'))
+    .catch(() => {})
+    .finally(() => {
+      pendingLines -= 1;
+      // Hands on the handlebar: once Raahi stops talking, the mic opens by itself.
+      if (pendingLines === 0) autoListen();
+    });
   return speakQueue;
 }
 const L = () => LINES[ui.lang];
@@ -513,6 +524,8 @@ function setView(view) {
 }
 $$('.views button').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
 
+$('#autoListen').checked = ui.autoListen;
+$('#autoListen').addEventListener('change', (e) => { ui.autoListen = e.target.checked; if (!ui.autoListen) stopAutoListen(); });
 $('#voiceAccept').checked = ui.voiceAccept;
 $('#voiceAccept').addEventListener('change', (e) => { ui.voiceAccept = e.target.checked; });
 $('#fuelPerKm').addEventListener('change', (e) => { state.config.fuelPerKm = Number(e.target.value) || DEFAULT_CONFIG.fuelPerKm; render(); });
@@ -528,14 +541,43 @@ const micbtn = $('#micbtn');
 if (recognitionSupported) {
   listener = new Listener({
     lang: ui.lang === 'hi' ? 'hi-IN' : 'en-IN',
-    onInterim: (t) => { $('#heard').textContent = t ? `“${t}”` : ''; },
-    onFinal: (t) => { listener.stop(); heard(t); },
+    onInterim: (t) => {
+      $('#heard').textContent = t ? `“${t}”` : '';
+      if (t) armAutoClose(); // the rider is talking: keep the mic open
+    },
+    onFinal: (t) => { stopAutoListen(); listener.stop(); heard(t); },
     onState: (s) => micbtn.classList.toggle('live', s === 'listening'),
-    onError: (err) => { $('#heard').textContent = `Mic: ${err}. Type instead.`; micbtn.classList.remove('live'); },
+    onError: (err) => {
+      stopAutoListen();
+      micbtn.classList.remove('live');
+      if (err === 'not-allowed' || err === 'service-not-allowed') { ui.autoListen = false; $('#autoListen').checked = false; }
+      $('#heard').textContent = `Mic: ${err}. Tap the mic or type instead.`;
+    },
   });
 }
+
+// After Raahi speaks, listen for a few seconds without any tap. Closes on its own if the rider stays quiet.
+const AUTO_LISTEN_MS = 8000;
+let autoTimer = null;
+function armAutoClose() {
+  clearTimeout(autoTimer);
+  autoTimer = setTimeout(() => {
+    if (listener?.wanted) listener.stop();
+    $('#heard').textContent = '';
+  }, AUTO_LISTEN_MS);
+}
+function stopAutoListen() { clearTimeout(autoTimer); autoTimer = null; }
+function autoListen() {
+  if (!ui.autoListen || !listener || speaker.muted || listener.wanted) return;
+  cue.listenOn();
+  listener.start();
+  $('#heard').textContent = ui.lang === 'hi' ? 'सुन रहा हूँ…' : 'Listening…';
+  armAutoClose();
+}
+
 micbtn.addEventListener('click', () => {
   if (!listener) { $('#heard').textContent = 'Voice input needs Chrome or Edge. Type what the rider says instead.'; return; }
+  stopAutoListen();
   if (micbtn.classList.contains('live')) { listener.stop(); cue.listenOff(); return; }
   speaker.stop();
   cue.listenOn();

@@ -40,7 +40,7 @@ The verdict is not a guess. For each offer Raahi works out trip km plus the **em
 docker compose up --build
 ```
 
-Open **http://localhost:3000** on a phone or a desktop browser. No API keys, accounts or network calls. Voice input uses the browser's speech recognition (Chrome or Edge); you can also tap the suggestion chips or type what the rider says.
+Open **http://localhost:3000** on a phone or a desktop browser. No API keys, accounts or network calls. **The rider never taps to talk:** after every announcement the mic opens by itself for 8 seconds, then closes if the rider stays quiet (a setting; tapping the mic or pressing Space also works). Voice input uses the browser's speech recognition (Chrome or Edge); you can also tap the suggestion chips or type what the rider says.
 
 - On a **phone**, Raahi fills the screen and platform offers pop over it, like Android heads-up notifications. The bottom bar switches between **Raahi**, the simulated **Platform apps** and **Under the hood**. You can install it to the home screen as a PWA.
 - On a **desktop**, all three views are side by side.
