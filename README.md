@@ -4,6 +4,10 @@
 
 Built for **Build for Bharat** (Scaler x Wispr Flow), Round 2.
 
+**Live app:** https://mrnk2107.github.io/raahi/ (open it on a phone) · **Pitch deck:** [docs/Raahi_Pitch_Deck.pdf](docs/Raahi_Pitch_Deck.pdf)
+
+![Raahi on a phone: take it, skip it, sealed accident record, payout short](docs/screens.jpg)
+
 ## The problem
 
 India has about 77 lakh gig workers today, and NITI Aayog projects 2.35 crore by 2030. Most of them deliver food and groceries on two-wheelers. A typical rider:
